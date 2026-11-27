@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Player — návod</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d2330; --muted: #5b6475; --accent: #1f5fbf;
+    --box: #f2f5fa; --border: #d6dce6; --warn: #fff4d6; --warn-border: #e6c25a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171d; --fg: #e4e8ef; --muted: #9aa3b2; --accent: #7aaaf0;
+      --box: #1e232b; --border: #343b47; --warn: #3a3220; --warn-border: #8a7330;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  h2 { font-size: 1.3rem; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.05rem; margin: 24px 0 6px; }
+  p, li { margin: 6px 0; }
+  .sub { color: var(--muted); margin-bottom: 20px; }
+  nav { background: var(--box); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; }
+  nav ol { margin: 4px 0; padding-left: 20px; }
+  a { color: var(--accent); }
+  h2 .top { float: right; font-size: .8rem; font-weight: normal; }
+  code, .ui { font-family: ui-monospace, Consolas, monospace; font-size: .92em;
+    background: var(--box); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+  .note { background: var(--warn); border: 1px solid var(--warn-border); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); padding: 6px 8px; }
+  th { color: var(--muted); font-weight: 600; }
+  figure { margin: 16px 0; text-align: center; }
+  figure img { max-width: 100%; width: 360px; border: 1px solid var(--border); border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Smart Player</h1>
+<p class="sub">Přehrávač pro nacvičování sborových skladeb na Androidu: zpomalení bez změny výšky, značky v nahrávce, opakování úseku.</p>
+
+<nav id="obsah">
+<ol>
+  <li><a href="#instalace">Instalace</a></li>
+  <li><a href="#prvni-spusteni">První spuštění — výběr složky se skladbami</a></li>
+  <li><a href="#prehravac">Hlavní obrazovka</a></li>
+  <li><a href="#vlna">Vlna (waveform) — gesta a zoom</a></li>
+  <li><a href="#znacky">Značky a opakování úseku</a></li>
+  <li><a href="#menu">Menu</a></li>
+  <li><a href="#playlisty">Playlisty</a></li>
+  <li><a href="#mimo">Zamčená obrazovka, notifikace, Android Auto</a></li>
+  <li><a href="#ulozeni">Co si aplikace pamatuje</a></li>
+</ol>
+</nav>
+
+<h2 id="instalace">1. Instalace <a class="top" href="#obsah">↑ obsah</a></h2>
+<p><b>Potřebuješ:</b> telefon nebo tablet s Androidem 8.0 nebo novějším a soubor <code>smart-player-v&lt;číslo&gt;.apk</code> (dostaneš ho od autora). Aplikace není v Google Play, proto se instaluje ručně.</p>
+<ol>
+  <li>Zkopíruj APK do zařízení — přes kabel, Google Drive, e-mail nebo zprávu.</li>
+  <li>V zařízení APK otevři (ve Správci souborů / Moje soubory, v Drive nebo v příloze).</li>
+  <li>Android se zeptá, jestli smí tato aplikace instalovat jiné aplikace. Klepni na <span class="ui">Nastavení</span> a zapni <span class="ui">Povolit z tohoto zdroje</span>. Ručně se to dá najít např. na Samsungu v <span class="ui">Nastavení → Aplikace → Speciální přístup → Instalovat neznámé aplikace</span> (u jiných výrobců podobně).</li>
+  <li>Vrať se zpět a klepni na <span class="ui">Instalovat</span>.</li>
+  <li>Pokud se objeví varování Play Protect „neznámá aplikace", zvol <span class="ui">Další podrobnosti → Přesto nainstalovat</span>.</li>
+</ol>
+<div class="note"><b>Nová verze:</b> stejný postup, APK se nainstaluje přes starou verzi a značky i playlisty zůstanou. <b>Aplikaci kvůli aktualizaci neodinstalovávej</b> — odinstalace smaže všechny značky a playlisty.</div>
+
+<h2 id="prvni-spusteni">2. První spuštění — výběr složky se skladbami <a class="top" href="#obsah">↑ obsah</a></h2>
+<p>Skladby (MP3, M4A/AAC, FLAC, OGG, WAV) si nahraj do zařízení do jedné složky, např. <code>Hudba/Sbor</code>. Podsložky jsou v pořádku.</p>
+<p><b>Hlavní složka:</b> Android dovolí aplikaci číst jen ty složky, ke kterým jí výslovně povolíš přístup. Proto si při prvním spuštění vybereš jednu <b>hlavní složku</b>. Přístup povolíš jen jednou a pak platí pro všechno uvnitř, včetně podsložek: přepínání mezi skladbami, procházení podsložek i přidávání skladeb do playlistů už další povolení nevyžaduje.</p>
+<p>Nejlepší je mít <b>všechnu hudbu pro nácvik uvnitř hlavní složky</b>, třeba v podsložkách podle skladeb nebo koncertů. Hlavní složku jde kdykoli změnit (viz níže). Skladby, které už jsou v playlistech, v nich zůstanou, ale procházet a přidávat půjde jen z nové hlavní složky.</p>
+<ol>
+  <li>Na hlavní obrazovce klepni nahoře na <span class="ui">No song selected</span> (později je tam název skladby). Otevře se obrazovka <span class="ui">Vybrat skladbu</span>.</li>
+  <li>Přepni na záložku <span class="ui">Adresář</span> a klepni na <span class="ui">Vybrat</span>.</li>
+  <li>V systémovém okně najdi svou hlavní složku (tu, ve které je všechna hudba; do ní vstup, nevybírej jednu skladbu), potvrď ji tlačítkem typu <span class="ui">Použít tuto složku</span> a přístup povol.</li>
+  <li>Klepni na skladbu — otevře se v přehrávači. Do podsložek se vstupuje klepnutím, ikonou složky se šipkou nahoru (vpravo vedle názvu složky) se jde o úroveň výš.</li>
+</ol>
+<p>Hlavní složku jde kdykoli změnit tlačítkem <span class="ui">Změnit hlavní složku</span> na téže záložce (vlevo vedle něj je vidět název aktuální hlavní složky). Značky, tempo a playlisty se změnou hlavní složky neztratí. Aplikace si pamatuje poslední skladbu a po spuštění ji otevře (bez automatického přehrávání).</p>
+<figure><img src="img/browser.png" alt="Obrazovka Vybrat skladbu, záložka Adresář"><figcaption>Výběr skladby ze složky</figcaption></figure>
+
+<h2 id="prehravac">3. Hlavní obrazovka <a class="top" href="#obsah">↑ obsah</a></h2>
+<figure><img src="img/player.png" alt="Hlavní obrazovka přehrávače"><figcaption>Hlavní obrazovka — shora dolů</figcaption></figure>
+<table>
+  <tr><th>Část</th><th>Co dělá</th></tr>
+  <tr><td>Horní lišta</td><td>Název skladby — klepnutím vybereš jinou. Pod ním název playlistu nebo složky a kolikátá skladba z kolika to je (např. <span class="ui">Sbor • 2/3</span>). Ikona složky = <a href="#playlisty">playlisty</a>, <span class="ui">⋮</span> = <a href="#menu">menu</a>.</td></tr>
+  <tr><td><b>Tempo</b> / <b>Pitch</b></td><td>Dvě záložky nad jedním posuvníkem; klepnutím na název přepneš, co posuvník mění. Na obou záložkách je vidět aktuální hodnota. <b>Tempo</b>: rychlost 35–150 % bez změny výšky tónu, <span class="ui">−</span>/<span class="ui">+</span> po 1 %, <span class="ui">↺</span> vrátí 100 %. <b>Pitch</b>: výška tónu −12 až +12 půltónů (tempo se nemění), <span class="ui">↺</span> vrátí 0.</td></tr>
+  <tr><td>Lišta A / B</td><td>Horní řádek: úsek skladby, který se přehrává (viz <a href="#znacky">níže</a>), uprostřed přepínač <span class="ui">Smyčka</span> (opakování mezi značkami, zapnutý = modrý s ✓). Dolní řádek: zoom <span class="ui">🔍 100%</span>, <span class="ui">🔍 A–B</span>, <span class="ui">🔍 Smyčka</span> a vpravo přepínač režimu opakování (ikona s „1" = <span class="ui">Opakovat skladbu</span>, bez „1" = <span class="ui">Přehrát vše</span>). <span class="ui">Opakovat skladbu</span> (výchozí) hraje úsek A–B dokola, <span class="ui">Přehrát vše</span> po skončení pokračuje další skladbou z playlistu nebo složky.</td></tr>
+  <tr><td>Vlna</td><td>Průběh nahrávky s ukazatelem přehrávání; <a href="#vlna">gesta</a>.</td></tr>
+  <tr><td>Časová osa</td><td>Uplynulý čas, posuvník, celková délka.</td></tr>
+  <tr><td>Značky</td><td><span class="ui">◀ mark</span> / <span class="ui">mark ▶</span> skok na předchozí / další značku, <span class="ui">+ Mark</span> přidá značku (na úzkém displeji nebo při velkém písmu je na tlačítku jen <span class="ui">+</span>), koš smaže nejbližší značku.</td></tr>
+  <tr><td>Přehrávání</td><td>Velké ▶ / ⏸. Vlevo skoky zpět <span class="ui">-2s -5s -15s -30s</span>, vpravo vpřed <span class="ui">+2s +5s +15s +30s</span>.</td></tr>
+  <tr><td>Skladby</td><td><span class="ui">⏮ prev</span> — po více než 3 s skladby skočí na její začátek, jinak na předchozí skladbu. <span class="ui">next ⏭</span> — další skladba (jen v režimu <span class="ui">Přehrát vše</span>).</td></tr>
+</table>
+<p><b>Na šířku</b> (telefon otočený) je obrazovka rozdělená: vlevo nahoře tempo/pitch a lišta A / B, vpravo nahoře přehrávání a značky (na krajích řádku značek jsou ⏮ / ⏭ pro předchozí / další skladbu), pod tím přes celou šířku vlna a časová osa.</p>
+<figure><img src="img/player-landscape.png" alt="Hlavní obrazovka na šířku"><figcaption>Hlavní obrazovka na šířku</figcaption></figure>
+<div class="note">Tempo a pitch se pro skladbu uloží hned po každé změně (posuvník, <span class="ui">−</span>/<span class="ui">+</span> i <span class="ui">↺</span>) a po znovuotevření skladby platí.</div>
+
+<h2 id="vlna">4. Vlna (waveform) — gesta a zoom <a class="top" href="#obsah">↑ obsah</a></h2>
+<table>
+  <tr><th>Gesto</th><th>Výsledek</th></tr>
+  <tr><td>Klepnutí</td><td>Přeskočí na dané místo (jen uvnitř úseku A–B).</td></tr>
+  <tr><td>Tažení jedním prstem</td><td>Posouvá nahrávku jako pásek: táhneš doprava → jdeš v čase zpět. Při přiblížení je ukazatel uprostřed a pod ním se posouvá nahrávka.</td></tr>
+  <tr><td>Roztažení / stažení dvěma prsty</td><td>Přiblížení / oddálení (nejvíc asi na 1 s nahrávky přes celou šířku).</td></tr>
+  <tr><td>Tažení červené čáry A / fialové čáry B</td><td>Posune začátek / konec úseku.</td></tr>
+  <tr><td><span class="ui">🔍 100%</span></td><td>Celá skladba na šířku displeje.</td></tr>
+  <tr><td><span class="ui">🔍 A–B</span></td><td>Přiblíží tak, aby úsek A–B vyplnil displej.</td></tr>
+  <tr><td><span class="ui">🔍 Smyčka</span></td><td>Přiblíží na úsek mezi dvěma sousedními značkami, ve kterém je ukazatel (při zapnuté <span class="ui">Smyčce</span> na právě opakovaný úsek). Přiblížení zůstane zapnuté: při skoku na jiný úsek se samo přizpůsobí, aby byl celý nový úsek na displeji.</td></tr>
+</table>
+<p>Při přehrávání se vlna posouvá s ukazatelem. Když je na displeji vidět celý úsek A–B (se zapnutou <span class="ui">Smyčkou</span> celý úsek mezi značkami, který se právě opakuje), vlna stojí a pohybuje se jen ukazatel.</p>
+<figure><img src="img/waveform-zoom.png" alt="Přiblížená vlna se značkami a úsekem A–B"><figcaption>Přiblížená vlna: žluté značky, červená A, fialová B</figcaption></figure>
+
+<h2 id="znacky">5. Značky a opakování úseku <a class="top" href="#obsah">↑ obsah</a></h2>
+<h3>Úsek A–B</h3>
+<ul>
+  <li>Klepni na <span class="ui">A: m:ss</span> — začátek úseku se nastaví na aktuální místo. Stejně <span class="ui">B: m:ss</span> pro konec.</li>
+  <li><span class="ui">↺</span> vedle A vrátí začátek na začátek skladby, <span class="ui">↺</span> vedle B konec na konec skladby.</li>
+  <li>Přehrává se jen mezi A a B (v režimu <span class="ui">Opakovat skladbu</span> dokola). Všechny skoky zůstávají uvnitř úseku.</li>
+</ul>
+<h3>Značky</h3>
+<ul>
+  <li><span class="ui">+ Mark</span> přidá žlutou značku na aktuální místo (např. začátek sloky, nádech, nástup hlasu). Značky jsou číslované.</li>
+  <li><span class="ui">◀ mark</span> / <span class="ui">mark ▶</span> skočí na předchozí / další značku (před první značkou na A).</li>
+  <li>Koš smaže značku nejblíž aktuálnímu místu (do 3 s od něj).</li>
+</ul>
+<h3>Opakování mezi značkami</h3>
+<p>Klepni na <span class="ui">Smyčka</span> v liště A / B (zapnutá je modrá s ✓). Pak se opakuje jen úsek mezi dvěma sousedními značkami, ve kterém právě jsi (na krajích A nebo B). Skokem <span class="ui">◀ mark</span> / <span class="ui">mark ▶</span> přejdeš na sousední úsek.</p>
+<p><b>Typický nácvik:</b> označ si části skladby značkami, zapni <span class="ui">Smyčka</span>, zpomal tempo na 70–80 % a opakuj jeden úsek, dokud nesedí; pak tempo zvyšuj.</p>
+
+<h2 id="menu">6. Menu <span class="ui">⋮</span> <a class="top" href="#obsah">↑ obsah</a></h2>
+<table>
+  <tr><td><span class="ui">Hlasitost</span></td><td>Zesílení tiché nahrávky 0 až +20 dB, ukládá se pro každou skladbu zvlášť.</td></tr>
+  <tr><td><span class="ui">Rizikové akce</span></td><td><span class="ui">Smazat všechny značky</span> aktuální skladby (bez potvrzení!) a <span class="ui">Reset tempo/pitch všech skladeb</span>.</td></tr>
+  <tr><td><span class="ui">Verze v…</span></td><td>Číslo nainstalované verze — uveď ho, když hlásíš chybu.</td></tr>
+</table>
+
+<h2 id="playlisty">7. Playlisty <a class="top" href="#obsah">↑ obsah</a></h2>
+<ul>
+  <li><b>Přepnutí / založení:</b> ikona složky v horní liště → seznam playlistů. Klepnutím playlist zapneš, <span class="ui">Nový playlist</span> založí nový, <span class="ui">⋮</span> u playlistu = <span class="ui">Přejmenovat</span> / <span class="ui">Smazat</span> (skladby samotné zůstanou).</li>
+  <li><b>Přidání skladeb:</b> klepni na název skladby → záložka <span class="ui">Playlist</span> → <span class="ui">+</span> → zaškrtej skladby → <span class="ui">Přidat (N)</span>.</li>
+  <li><b>Úprava pořadí:</b> na záložce <span class="ui">Playlist</span> ikona <span class="ui">Upravit</span> v horní liště: táhni za úchyt, <span class="ui">⤒</span> přesune nahoru, přetažením řádku doprava skladbu odebereš (<span class="ui">ZPĚT</span> vrátí). <span class="ui">Hotovo</span> ukončí úpravy.</li>
+  <li>Skladba označená ⚠️ nebyla nalezena (soubor byl přesunut) — klepni a zvol <span class="ui">Najít soubor jinde…</span> nebo <span class="ui">Odebrat z playlistu</span>.</li>
+</ul>
+
+<h2 id="mimo">8. Zamčená obrazovka, notifikace, Android Auto <a class="top" href="#obsah">↑ obsah</a></h2>
+<p>Přehrávání běží i při zamčeném displeji. V notifikaci a na zamčené obrazovce jsou tlačítka: přehrát / pauza, začátek, přepnutí režimu opakování, ±15 s a podle režimu předchozí / další značka (<span class="ui">Opakovat skladbu</span>) nebo předchozí / další skladba (<span class="ui">Přehrát vše</span>). Aplikace funguje i v Android Auto (procházení složek a playlistů, stejná tlačítka).</p>
+
+<h2 id="ulozeni">9. Co si aplikace pamatuje <a class="top" href="#obsah">↑ obsah</a></h2>
+<ul>
+  <li><b>Pro každou skladbu:</b> značky, úsek A–B, tempo, pitch, zesílení.</li>
+  <li><b>Celkově:</b> režim opakování, aktivní playlist, poslední skladbu a vybranou složku.</li>
+  <li>Data jsou jen v daném zařízení. Přenos značek a playlistů na jiné zařízení zatím není možný.</li>
+</ul>
+
+</main>
+</body>
+</html>
