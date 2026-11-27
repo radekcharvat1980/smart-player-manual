@@ -58,6 +58,7 @@
   <li><a href="#playlisty">Playlisty</a></li>
   <li><a href="#mimo">Zamčená obrazovka, notifikace, Android Auto</a></li>
   <li><a href="#ulozeni">Co si aplikace pamatuje</a></li>
+  <li><a href="#prenos">Přenos dat na jiné zařízení</a></li>
 </ol>
 </nav>
 
@@ -136,6 +137,7 @@
 <h2 id="menu">6. Menu <span class="ui">⋮</span> <a class="top" href="#obsah">↑ obsah</a></h2>
 <table>
   <tr><td><span class="ui">Hlasitost</span></td><td>Zesílení tiché nahrávky 0 až +20 dB, ukládá se pro každou skladbu zvlášť.</td></tr>
+  <tr><td><span class="ui">Export dat…</span> / <span class="ui">Import dat…</span></td><td>Přenos značek, A–B, tempa, zesílení a playlistů na jiné zařízení — viz <a href="#prenos">Přenos dat</a>.</td></tr>
   <tr><td><span class="ui">Rizikové akce</span></td><td><span class="ui">Smazat všechny značky</span> aktuální skladby (bez potvrzení!) a <span class="ui">Reset tempo/pitch všech skladeb</span>.</td></tr>
   <tr><td><span class="ui">Verze v…</span></td><td>Číslo nainstalované verze — uveď ho, když hlásíš chybu.</td></tr>
 </table>
@@ -155,8 +157,34 @@
 <ul>
   <li><b>Pro každou skladbu:</b> značky, úsek A–B, tempo, pitch, zesílení.</li>
   <li><b>Celkově:</b> režim opakování, aktivní playlist, poslední skladbu a vybranou složku.</li>
-  <li>Data jsou jen v daném zařízení. Přenos značek a playlistů na jiné zařízení zatím není možný.</li>
+  <li>Data jsou uložená v daném zařízení. Na jiné zařízení je přeneseš souborem — viz <a href="#prenos">Přenos dat na jiné zařízení</a>.</li>
 </ul>
+
+<h2 id="prenos">10. Přenos dat na jiné zařízení <a class="top" href="#obsah">↑ obsah</a></h2>
+<p>Značky, úseky A–B, tempo a pitch, zesílení a playlisty jde přenést např. z telefonu na tablet s notami. Na druhém zařízení musí být <b>stejné soubory skladeb</b> (zkopírované, ne znovu stažené v jiné kvalitě). Mohou ležet v jiné složce i pod jiným názvem — aplikace je pozná podle obsahu.</p>
+<h3>Export (na zařízení, odkud data bereš)</h3>
+<ol>
+  <li><span class="ui">⋮</span> → <span class="ui">Export dat…</span></li>
+  <li>Zaškrtni, co chceš přenést (u každé položky je vidět počet), a klepni na <span class="ui">Exportovat</span>.</li>
+  <li>V systémovém okně vyber, kam se soubor <code>smart-player-data-&lt;datum&gt;.json</code> uloží (např. Stažené nebo Google Drive), a potvrď.</li>
+  <li>Souhrn ukáže, kolik skladeb a playlistů se exportovalo. Skladby, jejichž soubor aplikace nemohla přečíst, jsou vyjmenované a v exportu nejsou.</li>
+</ol>
+<figure><img src="img/transfer-export.png" alt="Dialog Export dat se zaškrtávátky a počty"><figcaption>Export dat — co přenést</figcaption></figure>
+<p>Soubor pak dostaň na druhé zařízení (Drive, kabel, e-mail).</p>
+<h3>Import (na zařízení, kam data přenášíš)</h3>
+<ol>
+  <li><span class="ui">⋮</span> → <span class="ui">Import dat…</span> a vyber soubor exportu.</li>
+  <li>U každé položky zvol, jestli ji importovat, a jak:
+    <ul>
+      <li><span class="ui">Sjednotit</span> (výchozí) — nic, co zařízení už má, se nesmaže: chybějící značky se přidají, A–B, tempo a zesílení se doplní jen tam, kde ještě nejsou nastavené, do playlistu se stejným názvem se chybějící skladby přidají na konec.</li>
+      <li><span class="ui">Přepsat</span> — u napárovaných skladeb se hodnoty nahradí těmi z exportu (značky skladby se smažou a nahradí), playlist se stejným názvem dostane přesně obsah z exportu (když se z něj nenapárovala žádná skladba, zůstane beze změny). Ostatní skladby a playlisty zůstanou beze změny.</li>
+    </ul>
+  </li>
+  <li>Zkontroluj složku, kde se mají skladby hledat (výchozí je hlavní složka; prohledá se i s podsložkami). <span class="ui">Změnit</span> vybere jinou.</li>
+  <li>Klepni na <span class="ui">Importovat</span>. Před každým importem si aplikace sama zálohuje databázi. Souhrn ukáže, kolik skladeb se napárovalo a které se nenašly.</li>
+</ol>
+<figure><img src="img/transfer-import.png" alt="Dialog Import dat s volbou Sjednotit / Přepsat a složkou"><figcaption>Import dat — značky se přepíšou, ostatní se sjednotí</figcaption></figure>
+<div class="note"><b>Nenalezené skladby:</b> jejich data si aplikace schová. Až soubor do zařízení nahraješ a skladbu poprvé otevřeš, data se k ní doplní samy (vždy způsobem <span class="ui">Sjednotit</span>). Do playlistů se taková skladba přidá na konec. Import jde také kdykoli zopakovat.</div>
 
 </main>
 </body>
